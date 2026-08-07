@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    container_name: parking-api
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/parking
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    command: sh -c "npm run seed && npm start"
+
+  mongodb:
+    image: mongo:8
+    container_name: parking-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongodb_data:
