@@ -85,10 +85,7 @@ const getReservationsForParkingSpot = async (req, res) => {
 
 const getReservation = async (req, res) => {
   try {
-    const reservation = await Reservation.findOne({
-      parkingSpot: req.params.parkingSpotName,
-      requester: req.params.requester,
-    });
+    const reservation = await Reservation.findById(req.params.id);
 
     if (!reservation) {
       return res.status(404).json({
@@ -97,22 +94,20 @@ const getReservation = async (req, res) => {
     }
 
     res.json(reservation);
-
   } catch (error) {
     console.error(error);
-    res.status(500).json({
-      message: 'Failed to retrieve reservation',
+
+    res.status(400).json({
+      message: 'Invalid reservation ID',
     });
   }
 };
 
-
 const deleteReservation = async (req, res) => {
   try {
-    const reservation = await Reservation.findOneAndDelete({
-      parkingSpot: req.params.parkingSpotName,
-      requester: req.params.requester,
-    });
+    const reservation = await Reservation.findByIdAndDelete(
+      req.params.id
+    );
 
     if (!reservation) {
       return res.status(404).json({
@@ -121,10 +116,11 @@ const deleteReservation = async (req, res) => {
     }
 
     res.status(204).send();
-
   } catch (error) {
-    res.status(500).json({
-      message: 'Failed to delete reservation',
+    console.error(error);
+
+    res.status(400).json({
+      message: 'Invalid reservation ID',
     });
   }
 };

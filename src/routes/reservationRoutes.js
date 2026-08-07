@@ -10,7 +10,7 @@ const {
 const router = express.Router();
 
 router.post('/', createReservation);
-router.get('/:parkingSpotName/:requester', getReservation);
-router.delete('/:parkingSpotName/:requester', deleteReservation);
+router.get('/:id', getReservation);
+router.delete('/:id', deleteReservation);
 
 module.exports = router;
