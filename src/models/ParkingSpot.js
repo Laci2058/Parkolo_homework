@@ -6,9 +6,9 @@ const parkingSpotSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    available: {
+    is_accessible: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   {
