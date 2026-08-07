@@ -12,7 +12,8 @@ const parkingSpotSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true,
+    versionKey: false,
+    timestamps: false
   }
 );
 

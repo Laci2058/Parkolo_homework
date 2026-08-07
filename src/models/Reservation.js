@@ -3,8 +3,7 @@ const mongoose = require('mongoose');
 const reservationSchema = new mongoose.Schema(
   {
     parkingSpot: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'ParkingSpot',
+      type: String,
       required: true,
     },
 
@@ -24,7 +23,8 @@ const reservationSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true,
+    versionKey: false,
+    timestamps: false
   }
 );
 
