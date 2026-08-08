@@ -6,9 +6,10 @@ const parkingSpotSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    is_accessible: {
-      type: Boolean,
-      default: false,
+    type: {
+      type: String,
+      enum: ['family', 'ev-only', 'accessible', 'standard'],
+      required: true,
     },
   },
   {
