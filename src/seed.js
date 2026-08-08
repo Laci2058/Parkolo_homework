@@ -3,16 +3,16 @@ const ParkingSpot = require('./models/ParkingSpot');
 const Reservation = require('./models/Reservation');
 
 const parkingSpots = [
-  { name: 'A-01', is_accessible: true },
-  { name: 'A-02', is_accessible: true },
-  { name: 'A-03', is_accessible: false },
-  { name: 'A-04', is_accessible: false },
-  { name: 'A-05', is_accessible: false },
-  { name: 'B-01', is_accessible: true },
-  { name: 'B-02', is_accessible: true },
-  { name: 'B-03', is_accessible: false },
-  { name: 'B-04', is_accessible: false },
-  { name: 'B-05', is_accessible: false },
+  { name: 'A-01', type: 'accessible', },
+  { name: 'A-02', type: 'family', },
+  { name: 'A-03', type: 'ev-only', },
+  { name: 'A-04', type: 'standard', },
+  { name: 'A-05', type: 'standard', },
+  { name: 'B-01', type: 'accessible', },
+  { name: 'B-02', type: 'family', },
+  { name: 'B-03', type: 'ev-only', },
+  { name: 'B-04', type: 'standard', },
+  { name: 'B-05', type: 'standard', },
 ];
 const reservations = [
   {
@@ -27,7 +27,7 @@ const reservations = [
     startTime: new Date('2026-08-10T10:00:00Z'),
     endTime: new Date('2026-08-10T11:00:00Z'),
   },
-  
+
   {
     parkingSpot: 'B-02',
     requester: 'user3',

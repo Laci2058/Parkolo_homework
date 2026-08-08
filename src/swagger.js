@@ -32,23 +32,31 @@ const swaggerDocument = {
       get: {
         tags: ['Parking Spots'],
         summary: 'Get all parking spots',
-        description:
-          'Returns all parking spots with their current availability.',
+        parameters: [
+          {
+            name: 'type', in: 'query',
+            required: false,
+            description: 'Filter parking spots by type',
+            schema: {
+              type: 'string',
+              enum: ['family', 'ev-only', 'accessible', 'standard',],
+            },
+            example: 'accessible',
+          },
+        ],
         responses: {
           200: {
             description: 'List of parking spots',
             content: {
               'application/json': {
                 schema: {
-                  type: 'array',
-                  items: {
-                    $ref: '#/components/schemas/ParkingSpot',
-                  },
+                  type: 'array', items: { $ref: '#/components/schemas/ParkingSpot', },
                 },
               },
             },
-          },
-          500: {
+          }, 400: {
+            $ref: '#/components/responses/BadRequest',
+          }, 500: {
             $ref: '#/components/responses/InternalServerError',
           },
         },
