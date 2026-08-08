@@ -292,17 +292,18 @@ const swaggerDocument = {
     schemas: {
       ParkingSpot: {
         type: 'object',
-        required: ['name', 'available'],
-
+        required: ['name', 'type',],
         properties: {
           name: {
             type: 'string',
             example: 'A-01',
+            description: 'Parking spot name',
           },
-
-          available: {
-            type: 'boolean',
-            example: true,
+          type: {
+            type: 'string',
+            enum: ['family', 'ev-only', 'accessible', 'standard',],
+            example: 'accessible',
+            description: 'Type of the parking spot',
           },
         },
       },
