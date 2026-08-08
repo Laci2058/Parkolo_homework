@@ -41,6 +41,7 @@ describe('Reservation Controller', () => {
 
       const parkingSpot = {
         name: 'A-01',
+        type: 'accessible',
       };
 
       const reservation = {
@@ -140,6 +141,7 @@ describe('Reservation Controller', () => {
 
       ParkingSpot.findOne.mockResolvedValue({
         name: 'A-01',
+        type: 'accessible',
       });
 
       Reservation.findOne.mockResolvedValue({

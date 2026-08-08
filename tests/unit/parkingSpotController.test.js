@@ -1,4 +1,5 @@
 const ParkingSpot = require('../../src/models/ParkingSpot');
+
 const {
   getParkingSpots,
   getParkingSpot,
@@ -14,6 +15,7 @@ describe('ParkingSpot Controller', () => {
     jest.clearAllMocks();
 
     req = {
+      query: {},
       params: {},
     };
 
@@ -28,11 +30,11 @@ describe('ParkingSpot Controller', () => {
       const parkingSpots = [
         {
           name: 'A-01',
-          is_accessible: true,
+          type: 'accessible',
         },
         {
           name: 'A-02',
-          is_accessible: false,
+          type: 'standard',
         },
       ];
 
@@ -40,7 +42,57 @@ describe('ParkingSpot Controller', () => {
 
       await getParkingSpots(req, res);
 
+      expect(ParkingSpot.find).toHaveBeenCalledWith({});
       expect(ParkingSpot.find).toHaveBeenCalledTimes(1);
+      expect(res.json).toHaveBeenCalledWith(parkingSpots);
+    });
+
+    it('should filter parking spots by type', async () => {
+      req.query.type = 'accessible';
+
+      const parkingSpots = [
+        {
+          name: 'A-01',
+          type: 'accessible',
+        },
+        {
+          name: 'B-01',
+          type: 'accessible',
+        },
+      ];
+
+      ParkingSpot.find.mockResolvedValue(parkingSpots);
+
+      await getParkingSpots(req, res);
+
+      expect(ParkingSpot.find).toHaveBeenCalledWith({
+        type: 'accessible',
+      });
+
+      expect(res.json).toHaveBeenCalledWith(parkingSpots);
+    });
+
+    it('should return parking spots without filtering when type is not provided', async () => {
+      const parkingSpots = [
+        {
+          name: 'A-01',
+          type: 'family',
+        },
+        {
+          name: 'A-02',
+          type: 'ev-only',
+        },
+        {
+          name: 'A-03',
+          type: 'standard',
+        },
+      ];
+
+      ParkingSpot.find.mockResolvedValue(parkingSpots);
+
+      await getParkingSpots(req, res);
+
+      expect(ParkingSpot.find).toHaveBeenCalledWith({});
       expect(res.json).toHaveBeenCalledWith(parkingSpots);
     });
 
@@ -62,7 +114,7 @@ describe('ParkingSpot Controller', () => {
     it('should return a parking spot by name', async () => {
       const parkingSpot = {
         name: 'A-01',
-        is_accessible: true,
+        type: 'accessible',
       };
 
       req.params.parkingSpotName = 'A-01';
@@ -102,7 +154,7 @@ describe('ParkingSpot Controller', () => {
 
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({
-        message: 'Invalid parking spot ID',
+        message: 'Invalid parking spot name',
       });
     });
   });

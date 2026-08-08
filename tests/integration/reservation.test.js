@@ -10,7 +10,7 @@ describe('Reservation API', () => {
   beforeEach(async () => {
     await ParkingSpot.create({
       name: 'A-01',
-      is_accessible: true,
+      type: 'accessible',
     });
   });
 

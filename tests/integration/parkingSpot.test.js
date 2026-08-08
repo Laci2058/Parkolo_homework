@@ -8,18 +8,24 @@ require('./setup');
 
 describe('Parking Spot API', () => {
   beforeEach(async () => {
+    await ParkingSpot.deleteMany({});
+    await Reservation.deleteMany({});
     await ParkingSpot.insertMany([
       {
         name: 'A-01',
-        is_accessible: true,
+        type: 'accessible',
       },
       {
         name: 'A-02',
-        is_accessible: false,
+        type: 'family',
+      },
+      {
+        name: 'A-03',
+        type: 'ev-only',
       },
       {
         name: 'B-01',
-        is_accessible: true,
+        type: 'standard',
       },
     ]);
   });
@@ -30,19 +36,91 @@ describe('Parking Spot API', () => {
         .get('/parking-spots')
         .expect(200);
 
-      expect(response.body).toHaveLength(3);
+      expect(response.body).toHaveLength(4);
 
       expect(response.body).toEqual(
         expect.arrayContaining([
           expect.objectContaining({
             name: 'A-01',
-            is_accessible: true,
+            type: 'accessible',
           }),
           expect.objectContaining({
             name: 'A-02',
-            is_accessible: false,
+            type: 'family',
+          }),
+          expect.objectContaining({
+            name: 'A-03',
+            type: 'ev-only',
+          }),
+          expect.objectContaining({
+            name: 'B-01',
+            type: 'standard',
           }),
         ])
+      );
+    });
+
+    it('should filter parking spots by type', async () => {
+      const response = await request(app)
+        .get('/parking-spots')
+        .query({ type: 'accessible' })
+        .expect(200);
+
+      expect(response.body).toHaveLength(1);
+
+      expect(response.body[0]).toEqual(
+        expect.objectContaining({
+          name: 'A-01',
+          type: 'accessible',
+        })
+      );
+    });
+
+    it('should return family parking spots when filtering by family', async () => {
+      const response = await request(app)
+        .get('/parking-spots')
+        .query({ type: 'family' })
+        .expect(200);
+
+      expect(response.body).toHaveLength(1);
+
+      expect(response.body[0]).toEqual(
+        expect.objectContaining({
+          name: 'A-02',
+          type: 'family',
+        })
+      );
+    });
+
+    it('should return EV-only parking spots when filtering by ev-only', async () => {
+      const response = await request(app)
+        .get('/parking-spots')
+        .query({ type: 'ev-only' })
+        .expect(200);
+
+      expect(response.body).toHaveLength(1);
+
+      expect(response.body[0]).toEqual(
+        expect.objectContaining({
+          name: 'A-03',
+          type: 'ev-only',
+        })
+      );
+    });
+
+    it('should return standard parking spots when filtering by standard', async () => {
+      const response = await request(app)
+        .get('/parking-spots')
+        .query({ type: 'standard' })
+        .expect(200);
+
+      expect(response.body).toHaveLength(1);
+
+      expect(response.body[0]).toEqual(
+        expect.objectContaining({
+          name: 'B-01',
+          type: 'standard',
+        })
       );
     });
   });
@@ -56,7 +134,7 @@ describe('Parking Spot API', () => {
       expect(response.body).toEqual(
         expect.objectContaining({
           name: 'A-01',
-          is_accessible: true,
+          type: 'accessible',
         })
       );
     });
